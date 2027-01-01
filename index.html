@@ -13,7 +13,7 @@ main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
 .brand{font-weight:700;color:#1F4D2B}h1{font-size:28px;line-height:1.3;margin:10px 0 8px;color:#1F4D2B}p{margin:0 0 10px}
 .price{border-top:2px solid #1F4D2B;border-bottom:1px solid #cfd8cc;padding:14px 0;margin:20px 0 28px}
 .price b{font-size:22px}.sub{color:#4d584f;font-size:15px}
-label.f,legend{display:block;font-weight:700;margin-bottom:6px}.opt{font-weight:400;color:#5c675e}
+label.f,legend{display:block;padding:0;font-weight:700;margin-bottom:6px}.opt{font-weight:400;color:#5c675e}
 .g{margin:0 0 24px;border:0;padding:0;min-width:0}
 input[type=text],input[type=tel],textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid #8b968d;border-radius:8px;background:#fff;color:inherit}
 textarea{min-height:84px;resize:vertical}
@@ -30,25 +30,30 @@ button{width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:700;co
   <div class="brand">그린바이트</div>
   <form id="form" novalidate>
     <h1>저녁 샐러드<br>정기배송 신청</h1>
-    <p>일주일에 두 번, 4주 동안 8번, <b>저녁 6시 전</b>에 문 앞까지 가져다드려요.</p>
+    <p>일주일에 두 번, <b>저녁 6시 전</b>에 문 앞까지 가져다드려요.</p>
     <div class="price">
-      <p>정기구독가 한 끼 10,900원 (8회 87,200원)</p>
+      <p>4주 8회<br>정기구독가 한 끼 10,900원 (8회 87,200원)</p>
       <p>첫 주문 할인가, 첫 4주<br><b>한 끼 9,800원</b> (8회 78,400원)</p>
       <p class="sub">2027년 2월 28일까지 처음 신청하신 분께 드려요.<br>5주째부터는 정기구독가입니다.</p>
+      <p>1주 체험팩 2회 <b style="font-size:inherit">21,000원</b> (한 끼 10,500원)</p>
+      <p class="sub">체험팩을 드신 뒤 2월 28일까지 4주를 신청하셔도 첫 주문 할인가를 드려요.</p>
       <p style="margin:0"><b style="font-size:inherit">지금 신청해도 결제되지 않아요.</b> 시작일과 결제 방법은 연락드려요.</p>
     </div>
     <div class="g"><label class="f" for="name">이름</label><input id="name" type="text" autocomplete="name" maxlength="30"></div>
     <div class="g"><label class="f" for="phone">휴대폰 번호</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
     <div class="g"><label class="f" for="address">배송받을 주소</label><input id="address" type="text" autocomplete="street-address" maxlength="150" placeholder="동, 호수까지 적어 주세요"></div>
+    <div class="g"><label class="f" for="door">공동현관 출입 방법 <span class="opt">(선택)</span></label><input id="door" type="text" maxlength="100" autocomplete="off" placeholder="예: 출입번호, 경비실 호출, 없음"></div>
+    <fieldset class="g" id="plan"><legend>몇 번 받으시겠어요?</legend></fieldset>
     <fieldset class="g" id="day"><legend>어느 요일이 편하세요?</legend></fieldset>
     <div class="g"><label class="f" for="allergy">알레르기나 못 드시는 재료 <span class="opt">(선택)</span></label><input id="allergy" type="text" maxlength="200" placeholder="예: 견과류, 새우"></div>
     <div class="g"><label class="f" for="note">하고 싶은 말 <span class="opt">(선택)</span></label><textarea id="note" maxlength="300"></textarea></div>
+    <fieldset class="g" id="pay"><legend>어떻게 결제하시겠어요?</legend></fieldset>
     <div class="trap" aria-hidden="true"><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="g">
       <label class="ch"><input id="agree" type="checkbox"><span>개인정보 수집과 이용에 동의합니다 (필수)</span></label>
       <details><summary>수집 내용 보기</summary>
-        <p>모으는 정보: 이름, 휴대폰 번호, 주소, 편한 요일, 알레르기나 못 드시는 재료, 하고 싶은 말<br>
-        쓰는 곳: 정기배송 신청 확인, 배송 가능 지역 확인, 시작 안내 연락<br>
+        <p>모으는 정보: 이름, 휴대폰 번호, 주소, 공동현관 출입 방법, 회차, 편한 요일, 알레르기나 못 드시는 재료, 하고 싶은 말, 결제 방법<br>
+        쓰는 곳: 정기배송 신청 확인, 배송 가능 지역 확인, 시작과 결제 안내 연락, 배송<br>
         보관 기간: 정기배송을 시작하지 않으면 신청일부터 3개월 안에 지워요. 시작하시면 배송과 법에서 정한 기간 동안 보관해요.<br>
         동의하지 않으실 수 있으며, 그 경우 신청을 받을 수 없어요.</p></details>
     </div>
@@ -65,6 +70,8 @@ const $ = id => document.getElementById(id);
 function choices(id, type, list) {
   list.forEach(v => { const l = document.createElement('label'); l.className = 'ch'; const i = document.createElement('input'); i.type = type; i.name = id; i.value = v; l.append(i, v); $(id).append(l); });
 }
+choices('plan', 'radio', ['4주 8회', '1주 체험팩 2회']);
+choices('pay', 'radio', ['계좌이체', '비대면 카드결제']);
 choices('day', 'radio', ['월·수', '화·목', '둘 다 괜찮아요']);
 const picked = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
 function fail(msg, el) { $('err').textContent = msg; $('err').hidden = false; $('send').disabled = false; $('send').textContent = '신청하기'; if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); } }
@@ -86,10 +93,12 @@ $('form').addEventListener('submit', e => {
   if (!v('name')) return fail('이름을 적어 주세요.', $('name'));
   if (!/^01[016789]\d{7,8}$/.test(v('phone').replace(/\D/g, ''))) return fail('휴대폰 번호를 확인해 주세요.', $('phone'));
   if (v('address').length < 5) return fail('배송받을 주소를 적어 주세요.', $('address'));
+  if (!picked('plan')[0]) return fail('회차를 골라 주세요.', $('plan').querySelector('input'));
   if (!picked('day')[0]) return fail('편한 요일을 골라 주세요.', $('day').querySelector('input'));
+  if (!picked('pay')[0]) return fail('결제 방법을 골라 주세요.', $('pay').querySelector('input'));
   if (!$('agree').checked) return fail('개인정보 수집에 동의해 주셔야 신청할 수 있어요.', $('agree'));
   $('send').disabled = true; $('send').textContent = '보내는 중...';
-  send({ name: v('name'), phone: v('phone'), address: v('address'), day: picked('day')[0], allergy: v('allergy'), note: v('note'), agree: true, website: $('website').value })
+  send({ name: v('name'), phone: v('phone'), address: v('address'), day: picked('day')[0], allergy: v('allergy'), note: v('note'), door: v('door'), plan: picked('plan')[0], pay: picked('pay')[0], agree: true, website: $('website').value })
     .then(() => { $('form').hidden = true; $('done').hidden = false; $('done').focus(); scrollTo(0, 0); }, x => fail(x.message));
 });
 </script>
