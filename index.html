@@ -6,45 +6,78 @@
 <meta property="og:title" content="그린바이트 정기배송 신청">
 <meta property="og:description" content="일주일에 두 번 나를 챙기는 저녁 샐러드">
 <meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#fff;color:#1c221d;font:17px/1.55 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
-.brand{font-weight:700;color:#1F4D2B}h1{font-size:28px;line-height:1.3;margin:10px 0 8px;color:#1F4D2B}p{margin:0 0 10px}
-.price{border-top:2px solid #1F4D2B;border-bottom:1px solid #cfd8cc;padding:14px 0;margin:20px 0 28px}
-.price b{font-size:22px}.sub{color:#4d584f;font-size:15px}
-label.f,legend{display:block;padding:0;font-weight:700;margin-bottom:6px}.opt{font-weight:400;color:#5c675e}
-.g{margin:0 0 24px;border:0;padding:0;min-width:0}
-input[type=text],input[type=tel],textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid #8b968d;border-radius:8px;background:#fff;color:inherit}
-textarea{min-height:84px;resize:vertical}
-.ch{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border:1px solid #b9c3ba;border-radius:8px;margin-top:8px;cursor:pointer}
-.ch:has(input:checked){border-color:#1F4D2B;background:#eef4ec}.ch input{width:21px;height:21px;margin:0;accent-color:#1F4D2B;flex:none}
-:focus-visible{outline:3px solid #7fae8a;outline-offset:2px}
+:root{--g:#1F4D2B;--y:#FFD23F;--l:#E6F3DA;--d:"Jua","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{margin:0;background:#fff;color:#1c221d;font:17px/1.6 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,legend,.num{font-family:var(--d);font-weight:400}p{margin:0 0 10px}
+.in1{max-width:520px;margin:0 auto;padding:0 20px}
+.hero{background:var(--y);color:var(--g);overflow:hidden}
+.brand{font-family:var(--d);font-size:20px;padding-top:20px}
+h1{font-size:clamp(36px,11vw,48px);line-height:1.16;margin:16px 0 12px;letter-spacing:-.01em}
+.hero p{font-size:18px;line-height:1.55;margin-bottom:18px}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--g);color:#fff;font:400 20px var(--d);text-decoration:none}
+.bowl{display:block;width:min(112%,470px);margin:14px -6% -31% auto}
+.in{transform-box:view-box;transform-origin:200px 200px;animation:drop .5s calc(var(--i)*.09s + .1s) cubic-bezier(.2,.9,.3,1.2) backwards}
+@keyframes drop{from{opacity:0;transform:scale(1.25)}}@media(prefers-reduced-motion:reduce){.in{animation:none}html{scroll-behavior:auto!important}}html{scroll-behavior:smooth}
+form.in1{padding-top:38px;padding-bottom:48px}h2{font-size:28px;line-height:1.25;color:var(--g);margin:0 0 22px}
+legend{display:block;padding:0;font-size:22px;color:var(--g);margin-bottom:4px}label.f{display:block;font-weight:700;margin-bottom:6px}.opt{font-weight:400;color:#5c675e}
+.g{margin:0 0 30px;border:0;padding:0;min-width:0}div.g{margin-bottom:22px}h2.s{font-size:22px;margin:38px 0 14px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;padding:13px 14px;border:1.5px solid #8b968d;border-radius:12px;background:#fff;color:inherit}
+input:focus,textarea:focus{border-color:var(--g)}textarea{min-height:84px;resize:vertical}
+.ch{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1.5px solid #b9c3ba;border-radius:16px;margin-top:10px;cursor:pointer;transition:background .15s}
+.ch:has(input:checked){border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g);background:var(--l)}.ch input{width:22px;height:22px;margin:0;accent-color:var(--g);flex:none}.ch>span{flex:1;min-width:0}
+.plan{align-items:flex-start}.plan input{margin-top:5px}.plan strong{display:block;font:400 21px/1.35 var(--d)}.num{font-size:28px;line-height:1.25;color:var(--g)}.sm{display:block;font-size:15px;color:#3f4a41}
+.pr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:15px;color:#3f4a41}.pr.now{font-size:17px;font-weight:700;color:var(--g);margin-top:2px}
+.packs{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0 6px}.packs svg{width:26px;height:26px}
+.week{display:flex;gap:5px}.week i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;color:#66716a;background:#edf0ec}.week i.on{background:var(--y);color:var(--g);font-weight:700}
+.note{font-size:15px;color:#3f4a41;margin:12px 0 0}
+:focus-visible{outline:3px solid #2E8B45;outline-offset:2px}
 details{margin:10px 0 0;font-size:15px;color:#3f4a41}summary{cursor:pointer;padding:6px 0}
-button{width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:700;color:#fff;background:#1F4D2B;border:0;border-radius:8px;cursor:pointer}button:disabled{background:#6d8372}
-#err{color:#a3231a;font-weight:700;margin:0 0 12px}.trap{position:absolute;left:-9999px}
+button{width:100%;min-height:60px;font:400 22px var(--d);color:#fff;background:var(--g);border:0;border-radius:30px;cursor:pointer}button:disabled{background:#6d8372}
+#err{color:#a3231a;font-weight:700;margin:0 0 12px}.trap{position:absolute;left:-9999px}.after{text-align:center;font-size:15px;color:#3f4a41;margin-top:12px}
+#done{background:var(--y);color:var(--g);min-height:100vh;overflow:hidden;outline:0}#done p{font-size:18px}
 </style>
 </head>
 <body>
-<main>
+<div id="page">
+<header class="hero"><div class="in1">
   <div class="brand">그린바이트</div>
-  <form id="form" novalidate>
-    <h1>저녁 샐러드<br>정기배송 신청</h1>
-    <p>일주일에 두 번, <b>저녁 6시 전</b>에 문 앞까지 가져다드려요.</p>
-    <div class="price">
-      <p>4주 8회<br>정기구독가 한 끼 10,900원 (8회 87,200원)</p>
-      <p>첫 주문 할인가, 첫 4주<br><b>한 끼 9,800원</b> (8회 78,400원)</p>
-      <p class="sub">2027년 2월 28일까지 처음 신청하신 분께 드려요.<br>5주째부터는 정기구독가입니다.</p>
-      <p>1주 체험팩 2회 <b style="font-size:inherit">21,000원</b> (한 끼 10,500원)</p>
-      <p class="sub">체험팩을 드신 뒤 2월 28일까지 4주를 신청하셔도 첫 주문 할인가를 드려요.</p>
-      <p style="margin:0"><b style="font-size:inherit">지금 신청해도 결제되지 않아요.</b> 시작일과 결제 방법은 연락드려요.</p>
-    </div>
+  <h1>일주일에 두 번,<br>나를 챙기는 저녁</h1>
+  <p>매일 받으면 냉장고에 쌓이니까 딱 두 번만.<br>한 번에 한 팩, 그날 만들어<br><b>저녁 6시 전</b> 문 앞에 놓아드려요.</p>
+  <a class="go" href="#form">신청하기</a>
+  <svg class="bowl" viewBox="0 0 400 400" role="img" aria-label="닭가슴살과 채소를 담은 샐러드 그림">
+<defs>
+<path id="lf" d="M0-44C22-36 30-8 18 18 12 34-12 34-18 18-30-8-22-36 0-44Z" fill="#4FA83D"/>
+<g id="lf2"><path d="M0-46c10 4 8 10 16 14 10 6 4 14 10 22 4 10-4 14-6 24-6 14-34 14-40 0-2-10-10-14-6-24 6-8 0-16 10-22 8-4 6-10 16-14Z" fill="#7CC74B"/><path d="M0-34V22M0-10l12-10M0-10l-12-10M0 8l12-9M0 8L-12-1" stroke="#CDEB9B" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g id="tm"><circle r="25" fill="#E5342B"/><circle r="19" fill="#FF6A55"/><path d="M0-14v28M-12-7l24 14M12-7l-24 14" stroke="#FFC9B8" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="ck"><path d="M-17-38C-6-56 20-54 27-32 34-8 30 22 16 40 6 52-12 48-18 32-25 10-27-20-17-38Z" fill="#C98A45"/><path d="M-20-35C-9-51 13-49 20-29 27-7 23 21 10 37 1 47-14 44-20 29-27 9-29-19-20-35Z" fill="#FFF3DF"/><path d="M-13-30C-8-16-9 2-13 16M-2-36C5-18 4 6-3 28M9-26C13-12 12 2 9 14" stroke="#EBD3AE" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M25-26l3 3M29-8l1 4M26 12l-1 4M17 32l-3 3M10-45l4 1" stroke="#4B7A2B" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="br"><path d="M-7 8h14l4 24h-22Z" fill="#A9D46A"/><circle cx="-15" cy="2" r="14" fill="#2F8036"/><circle cx="15" cy="2" r="14" fill="#2F8036"/><circle cy="-11" r="17" fill="#3B9442"/><circle cx="-5" cy="-15" r="4" fill="#6DBB5E"/><circle cx="9" cy="-6" r="4" fill="#6DBB5E"/><circle cx="-14" cy="0" r="4" fill="#6DBB5E"/></g>
+<g id="tg"><path d="M-27-6A27 27 0 0 0 27-6Q0 6-27-6Z" fill="#FF9416"/><path d="M-20-1A21 21 0 0 0 20-1Q0 8-20-1Z" fill="#FFB84A"/></g>
+<g id="eg"><ellipse rx="30" ry="37" fill="#fff"/><ellipse rx="30" ry="37" fill="none" stroke="#E9E3D2" stroke-width="2"/><circle cy="5" r="17" fill="#FFB81C"/><circle cx="-5" cy="0" r="5" fill="#FFD873"/></g>
+</defs>
+<circle cx="200" cy="208" r="188" fill="#1F4D2B" opacity=".16"/><circle cx="200" cy="200" r="188" fill="#fff"/><circle cx="200" cy="200" r="170" fill="#DCE8D2"/>
+<g class="in" style="--i:0"><use href="#lf2" transform="translate(318 200) rotate(74) scale(1.05)"/><use href="#lf2" transform="translate(308 248) rotate(130) scale(1.05)"/><use href="#lf" transform="translate(279 288) rotate(117) scale(1.05)"/><use href="#lf" transform="translate(236 312) rotate(160) scale(1.05)"/><use href="#lf" transform="translate(188 317) rotate(193) scale(1.05)"/><use href="#lf" transform="translate(141 302) rotate(187) scale(1.05)"/><use href="#lf" transform="translate(105 269) rotate(236) scale(1.05)"/><use href="#lf2" transform="translate(85 225) rotate(237) scale(1.05)"/><use href="#lf" transform="translate(85 175) rotate(262) scale(1.05)"/><use href="#lf2" transform="translate(105 131) rotate(284) scale(1.05)"/><use href="#lf" transform="translate(141 98) rotate(319) scale(1.05)"/><use href="#lf" transform="translate(188 83) rotate(365) scale(1.05)"/><use href="#lf2" transform="translate(236 88) rotate(356) scale(1.05)"/><use href="#lf" transform="translate(279 112) rotate(379) scale(1.05)"/><use href="#lf" transform="translate(308 152) rotate(419) scale(1.05)"/><use href="#lf2" transform="translate(270 200) rotate(74) scale(1.05)"/><use href="#lf" transform="translate(254 245) rotate(141) scale(1.05)"/><use href="#lf2" transform="translate(212 269) rotate(180) scale(1.05)"/><use href="#lf" transform="translate(165 261) rotate(191) scale(1.05)"/><use href="#lf" transform="translate(134 224) rotate(248) scale(1.05)"/><use href="#lf" transform="translate(134 176) rotate(300) scale(1.05)"/><use href="#lf" transform="translate(165 139) rotate(341) scale(1.05)"/><use href="#lf" transform="translate(212 131) rotate(384) scale(1.05)"/><use href="#lf" transform="translate(254 155) rotate(416) scale(1.05)"/></g>
+<g class="in" style="--i:1"><use href="#br" transform="translate(92 150) rotate(-30) scale(1.15)"/><use href="#br" transform="translate(128 112) rotate(-5) scale(1.15)"/><use href="#br" transform="translate(84 205) rotate(-60) scale(1.15)"/></g>
+<g class="in" style="--i:2"><g transform="translate(236 84) rotate(18)"><rect x="43" y="34" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(-33 43 34)"/><rect x="27" y="20" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(-4 27 20)"/><rect x="29" y="37" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(-9 29 37)"/><rect x="29" y="23" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(10 29 23)"/><rect x="19" y="15" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(-30 19 15)"/><rect x="50" y="11" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(17 50 11)"/><rect x="44" y="15" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(30 44 15)"/><rect x="5" y="36" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(-23 5 36)"/><rect x="19" y="33" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(30 19 33)"/><rect x="31" y="21" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(13 31 21)"/><rect x="46" y="28" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(8 46 28)"/><rect x="18" y="38" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(-21 18 38)"/><rect x="4" y="7" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(-18 4 7)"/><rect x="32" y="26" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(-11 32 26)"/><rect x="10" y="21" width="11" height="10" rx="4" fill="#FFE066" transform="rotate(-11 10 21)"/><rect x="9" y="31" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(22 9 31)"/><rect x="26" y="2" width="11" height="10" rx="4" fill="#FFE066" transform="rotate(-17 26 2)"/><rect x="42" y="4" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(-4 42 4)"/><rect x="48" y="35" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(-22 48 35)"/><rect x="36" y="20" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(28 36 20)"/><rect x="21" y="22" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(38 21 22)"/><rect x="38" y="31" width="11" height="10" rx="4" fill="#FFE066" transform="rotate(0 38 31)"/><rect x="37" y="29" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(25 37 29)"/><rect x="4" y="5" width="11" height="10" rx="4" fill="#FFE066" transform="rotate(-34 4 5)"/><rect x="17" y="30" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(31 17 30)"/><rect x="44" y="4" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(10 44 4)"/><rect x="3" y="19" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(10 3 19)"/><rect x="41" y="36" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(21 41 36)"/><rect x="43" y="28" width="11" height="10" rx="4" fill="#FFE066" transform="rotate(11 43 28)"/><rect x="18" y="24" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(-16 18 24)"/><rect x="56" y="22" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(-14 56 22)"/><rect x="1" y="29" width="11" height="10" rx="4" fill="#FFC21A" transform="rotate(-20 1 29)"/><rect x="22" y="10" width="11" height="10" rx="4" fill="#FFD43B" transform="rotate(3 22 10)"/><rect x="39" y="7" width="11" height="10" rx="4" fill="#FFE066" transform="rotate(-34 39 7)"/></g></g>
+<g class="in" style="--i:3"><g transform="translate(82 258) rotate(24)" fill="none" stroke-width="6" stroke-linecap="round"><path d="M3 0q18 12 39 1" stroke="#FF8A1F"/><path d="M2 13q26 -13 56 -2" stroke="#F57600"/><path d="M19 23q29 -15 39 5" stroke="#F57600"/><path d="M15 30q23 -17 40 -7" stroke="#F57600"/><path d="M8 30q19 11 36 -4" stroke="#F57600"/><path d="M4 34q14 11 45 10" stroke="#FF8A1F"/><path d="M8 33q25 -12 47 -3" stroke="#F57600"/><path d="M20 14q20 -7 48 -3" stroke="#FF8A1F"/><path d="M16 31q25 -21 36 -2" stroke="#F57600"/><path d="M8 12q25 6 47 1" stroke="#FF8A1F"/><path d="M7 6q21 8 42 0" stroke="#FF8A1F"/><path d="M15 39q14 8 56 1" stroke="#FF8A1F"/><path d="M3 24q20 8 41 3" stroke="#F57600"/></g></g>
+<g class="in" style="--i:4"><use href="#ck" transform="translate(262 186) rotate(20) scale(0.74)"/><use href="#ck" transform="translate(241 190) rotate(16) scale(0.9)"/><use href="#ck" transform="translate(217 196) rotate(12) scale(1.02)"/><use href="#ck" transform="translate(192 203) rotate(8) scale(1.1)"/><use href="#ck" transform="translate(166 211) rotate(4) scale(1.1)"/><use href="#ck" transform="translate(141 219) rotate(0) scale(1.0)"/></g>
+<g class="in" style="--i:5"><use href="#eg" transform="translate(296 262) rotate(24) scale(1)"/><use href="#eg" transform="translate(246 306) rotate(64) scale(1)"/></g>
+<g class="in" style="--i:6"><use href="#tm" transform="translate(318 178) rotate(10) scale(1.05)"/><use href="#tm" transform="translate(288 142) rotate(40) scale(0.95)"/><use href="#tm" transform="translate(182 314) rotate(0) scale(1)"/></g>
+<g class="in" style="--i:7"><use href="#tg" transform="translate(176 118) rotate(-20) scale(1)"/><use href="#tg" transform="translate(214 128) rotate(160) scale(0.95)"/></g>
+</svg>
+</div></header>
+<form id="form" class="in1" novalidate>
+    <fieldset class="g" id="plan"><legend>얼마나 받아 보시겠어요?</legend>
+      <p class="note">첫 주문 할인가는 2027년 2월 28일까지 처음 신청하신 분께 드려요. 5주째부터는 정기구독가입니다. 체험팩을 드신 뒤 이때까지 4주를 신청하셔도 할인해 드려요.</p></fieldset>
+    <fieldset class="g" id="day"><legend>어느 요일이 편하세요?</legend></fieldset>
+    <h2 class="s">어디로 가져다드릴까요?</h2>
     <div class="g"><label class="f" for="name">이름</label><input id="name" type="text" autocomplete="name" maxlength="30"></div>
     <div class="g"><label class="f" for="phone">휴대폰 번호</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
     <div class="g"><label class="f" for="address">배송받을 주소</label><input id="address" type="text" autocomplete="street-address" maxlength="150" placeholder="동, 호수까지 적어 주세요"></div>
     <div class="g"><label class="f" for="door">공동현관 출입 방법 <span class="opt">(선택)</span></label><input id="door" type="text" maxlength="100" autocomplete="off" placeholder="예: 출입번호, 경비실 호출, 없음"></div>
-    <fieldset class="g" id="plan"><legend>몇 번 받으시겠어요?</legend></fieldset>
-    <fieldset class="g" id="day"><legend>어느 요일이 편하세요?</legend></fieldset>
+    <h2 class="s">알려 주시면 챙길게요</h2>
     <div class="g"><label class="f" for="allergy">알레르기나 못 드시는 재료 <span class="opt">(선택)</span></label><input id="allergy" type="text" maxlength="200" placeholder="예: 견과류, 새우"></div>
     <div class="g"><label class="f" for="note">하고 싶은 말 <span class="opt">(선택)</span></label><textarea id="note" maxlength="300"></textarea></div>
     <fieldset class="g" id="pay"><legend>어떻게 결제하시겠어요?</legend></fieldset>
@@ -59,20 +92,28 @@ button{width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:700;co
     </div>
     <p id="err" role="alert" hidden></p>
     <button id="send" type="submit">신청하기</button>
-  </form>
-  <section id="done" hidden tabindex="-1">
-    <h1>신청을 받았어요</h1>
-    <p>주소를 확인하고 시작일과 결제 방법을 연락드릴게요.</p><p>아직 결제된 금액은 없어요.</p>
-  </section>
-</main>
+    <p class="after">지금 신청해도 결제되지 않아요.<br>시작일과 결제 방법은 연락드려요.</p>
+</form>
+</div>
+<section id="done" hidden tabindex="-1"><div class="in1">
+    <div class="brand">그린바이트</div><h1>신청을 받았어요</h1>
+    <p>주소를 확인하고 시작일과 결제 방법을 연락드릴게요.<br>아직 결제된 금액은 없어요.</p>
+    <div id="doneArt"></div>
+</div></section>
 <script>
 const $ = id => document.getElementById(id);
-function choices(id, type, list) {
-  list.forEach(v => { const l = document.createElement('label'); l.className = 'ch'; const i = document.createElement('input'); i.type = type; i.name = id; i.value = v; l.append(i, v); $(id).append(l); });
+// 고르는 칸: value는 시트에 적히는 글이라 Code.gs의 목록과 같아야 한다
+function choices(id, list, cls) {
+  const note = $(id).querySelector('.note');
+  list.forEach(([v, html]) => { const l = document.createElement('label'); l.className = 'ch ' + (cls || ''); l.innerHTML = `<input type="radio" name="${id}"><span>${html || v}</span>`; l.firstChild.value = v; $(id).insertBefore(l, note); });
 }
-choices('plan', 'radio', ['4주 8회', '1주 체험팩 2회']);
-choices('pay', 'radio', ['계좌이체', '비대면 카드결제']);
-choices('day', 'radio', ['월·수', '화·목', '둘 다 괜찮아요']);
+const packs = n => `<span class="packs">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2.2 9.2a2 2 0 0 1-2 1.6H7.200a2 2 0 0 1-2-1.600Z" fill="#1F4D2B"/><path d="M4 10c0-4 3-6 5-4 1-4 6-4 6 0 3-2 5 1 5 4Z" fill="#5DB044"/></svg>'.repeat(n)}</span>`;
+const week = (v, on) => `<span class="week" role="img" aria-label="${v}">${[...'월화수목금'].map(d => `<i class="${on.includes(d) ? 'on' : ''}">${d}</i>`).join('')}</span>`;
+choices('plan', [
+  ['4주 8회', `<strong>4주 8회</strong>${packs(8)}<span class="num">78,400원</span><span class="pr now"><span>첫 주문 할인가</span><span>한 팩 9,800원</span></span><span class="pr"><span>정기구독가</span><span>한 팩 10,900원</span></span>`],
+  ['1주 체험팩 2회', `<strong>1주 체험팩 2회</strong>${packs(2)}<span class="num">21,000원</span><span class="sm">한 팩 10,500원</span>`]], 'plan');
+choices('day', [['월·수', week('월·수', '월수')], ['화·목', week('화·목', '화목')], ['둘 다 괜찮아요']]);
+choices('pay', [['계좌이체'], ['비대면 카드결제']]);
 const picked = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
 function fail(msg, el) { $('err').textContent = msg; $('err').hidden = false; $('send').disabled = false; $('send').textContent = '신청하기'; if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); } }
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxikCEIS7x_9EQ37Hf5QP9IFhr_pcRJTKullFuilbwBuy2Tlnqnj578s9me4aCE6k-A/exec';
@@ -90,16 +131,16 @@ function send(data) {
 $('form').addEventListener('submit', e => {
   e.preventDefault(); $('err').hidden = true;
   const v = id => $(id).value.trim();
+  if (!picked('plan')[0]) return fail('회차를 골라 주세요.', $('plan').querySelector('input'));
+  if (!picked('day')[0]) return fail('편한 요일을 골라 주세요.', $('day').querySelector('input'));
   if (!v('name')) return fail('이름을 적어 주세요.', $('name'));
   if (!/^01[016789]\d{7,8}$/.test(v('phone').replace(/\D/g, ''))) return fail('휴대폰 번호를 확인해 주세요.', $('phone'));
   if (v('address').length < 5) return fail('배송받을 주소를 적어 주세요.', $('address'));
-  if (!picked('plan')[0]) return fail('회차를 골라 주세요.', $('plan').querySelector('input'));
-  if (!picked('day')[0]) return fail('편한 요일을 골라 주세요.', $('day').querySelector('input'));
   if (!picked('pay')[0]) return fail('결제 방법을 골라 주세요.', $('pay').querySelector('input'));
   if (!$('agree').checked) return fail('개인정보 수집에 동의해 주셔야 신청할 수 있어요.', $('agree'));
   $('send').disabled = true; $('send').textContent = '보내는 중...';
   send({ name: v('name'), phone: v('phone'), address: v('address'), day: picked('day')[0], allergy: v('allergy'), note: v('note'), door: v('door'), plan: picked('plan')[0], pay: picked('pay')[0], agree: true, website: $('website').value })
-    .then(() => { $('form').hidden = true; $('done').hidden = false; $('done').focus(); scrollTo(0, 0); }, x => fail(x.message));
+    .then(() => { $('doneArt').append(document.querySelector('.bowl')); $('page').hidden = true; $('done').hidden = false; $('done').focus(); scrollTo(0, 0); }, x => fail(x.message));
 });
 </script>
 </body>
